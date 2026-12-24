@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emilia Victoria · Mis XV años · Noche en París</title>
 <meta name="claude:search" content="Invitación digital de XV años inspirada en París, de Two Design. En la portada se arrastra el sol por el cielo y una calle con pastelería y la torre, pintadas en acuarela, pasan de la mañana a la tarde y a la noche estrellada; donde se deje el sol, cambia la luz de toda la invitación. Dentro, escenas de París en acuarela: padres, fecha en un boleto con cuenta regresiva en platos de porcelana, ceremonia, recepción, itinerario, vestimenta, playlist, galería, regalo, deseos y un pase que se voltea.">
-<!-- Vista previa al compartir por WhatsApp/Facebook: al publicar, cambia img/og.jpg por la dirección completa (ej. https://tusitio.com/img/og.jpg) -->
+ <!-- Vista previa al compartir por WhatsApp/Facebook -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://modeloparis.thetwodesign.com">
 <meta property="og:title" content="Emilia Victoria · Mis XV años · 11 de marzo de 2028">
 <meta property="og:description" content="Te invito a celebrar mis XV años. Toca el sello para abrir tu invitación.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://modeloparis.thetwodesign.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://modeloparis.thetwodesign.com/img/og.jpg">
 <meta name="theme-color" content="#d9b3ab">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
@@ -145,7 +147,8 @@ h2.rv.in{letter-spacing:.01em}
 </div>
 <canvas id="tapfx" aria-hidden="true"></canvas>
 <canvas id="ambient" aria-hidden="true"></canvas>
-<button id="music" aria-label="Reproducir o pausar la música"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.3"/><rect x="14" y="4" width="4.5" height="16" rx="1.3"/></svg></button>
+ <button id="music" aria-label="Reproducir o pausar la música"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.3"/><rect x="14" y="4" width="4.5" height="16" rx="1.3"/></svg></button>
+ <audio id="musicAudio" src="cancion.mp3" preload="auto" loop></audio>
 
 <main>
 <!-- ================= PORTADA: se arrastra el sol y la calle pasa de día a tarde y a noche ================= -->
@@ -749,7 +752,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Música: vals musette de acordeón en la menor, generado en el navegador (sin archivo de audio) */
-const Music=(()=>{let ctx,g,timer,on=false,i=0,nt=0;const stp=60/144;
+ const GeneratedMusic=(()=>{let ctx,g,timer,on=false,i=0,nt=0;const stp=60/144;
  const MEL=[69,72,76, 81,0,79, 77,0,74, 76,0,0, 74,76,77, 76,0,71, 72,74,76, 69,0,0, 74,77,81, 84,0,81, 81,79,76, 72,0,0, 72,77,81, 80,0,76, 81,0,0, 80,76,71];
  const Am=[45,[60,64,69]],Dm=[50,[62,65,69]],E7=[40,[59,62,68]],F=[41,[60,65,69]];
  const CH=[Am,Am,Dm,Am,E7,E7,Am,Am,Dm,Dm,Am,Am,F,E7,Am,E7];
@@ -763,7 +766,8 @@ const Music=(()=>{let ctx,g,timer,on=false,i=0,nt=0;const stp=60/144;
   nt+=stp;i++}}
  return{play(){try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();g=ctx.createGain();g.gain.value=.75;const cv=ctx.createConvolver(),len=ctx.sampleRate*1.8,buf=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let n=0;n<len;n++)d[n]=(Math.random()*2-1)*Math.pow(1-n/len,3)}cv.buffer=buf;const wet=ctx.createGain();wet.gain.value=.28;g.connect(ctx.destination);g.connect(cv);cv.connect(wet);wet.connect(ctx.destination)}ctx.resume();nt=ctx.currentTime+.1;clearInterval(timer);timer=setInterval(tick,100);on=true}catch(e){on=false}return on},
   stop(){clearInterval(timer);if(ctx)ctx.suspend();on=false},get on(){return on}}})();
-const mb=$('#music');
+ const Music=(()=>{const audio=$('#musicAudio');return{play(){const q=audio.play();if(q&&q.catch)q.catch(()=>{});return !audio.paused},stop(){audio.pause()},get on(){return !audio.paused}}})();
+ const mb=$('#music');
 mb.addEventListener('click',()=>{Music.on?Music.stop():Music.play();mb.classList.toggle('on',Music.on)});
 
 /* Modo grabación: ?video=1 (en tu hosting) o #video (en la vista previa) */
